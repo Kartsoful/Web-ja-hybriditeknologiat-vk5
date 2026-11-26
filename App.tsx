@@ -11,7 +11,6 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import Row from "./components/Row";
 import { useTask } from "./hooks/useTask";
-import { Task } from "./reducers/TaskReducer";
 
 export default function App() {
   const { taskListFromUseTask, addTodo, handlePress, deleteTodo } = useTask();

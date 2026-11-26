@@ -15,7 +15,8 @@ export function useTask(): UseTaskResult {
     taskReducer,
     initialTasksState,
   );
-  const [newTask, setNewTask] = useState<string>("");
+
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     const initList = async () => {
@@ -27,6 +28,8 @@ export function useTask(): UseTaskResult {
           payload: JSON.parse(storedTasks),
         });
       }
+
+      setIsLoaded(true);
     };
     initList();
   }, []);
@@ -51,7 +54,7 @@ export function useTask(): UseTaskResult {
 
   //   console.log("Taskstate.tasks in useTask hook:", taskState.tasks);
 
-  const handlePress = (item: Task) => {
+  const handlePress = async (item: Task) => {
     const status = item.completed === 0 ? 1 : 0;
     const updatedTaskList = taskState.tasks.map((task) => {
       if (task.id === item.id) {
@@ -59,12 +62,15 @@ export function useTask(): UseTaskResult {
       }
       return task;
     });
+    await AsyncStorage.setItem("tasks", JSON.stringify(updatedTaskList));
     // console.log("Toggled task: ", item);
     changeTaskState({ type: "HANDLE_PRESS", payload: updatedTaskList });
   };
 
   const deleteTodo = async (item: Task) => {
-    const updatedTaskList = taskState.tasks.filter((task) => task.id !== item.id);
+    const updatedTaskList = taskState.tasks.filter(
+      (task) => task.id !== item.id,
+    );
     await AsyncStorage.setItem("tasks", JSON.stringify(updatedTaskList));
     changeTaskState({ type: "DELETE_TASK", payload: updatedTaskList });
   };
