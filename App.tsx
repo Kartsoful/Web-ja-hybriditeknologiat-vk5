@@ -25,13 +25,17 @@ export default function App() {
             style={styles.input}
             value={input}
             onChangeText={setInput}
-            onSubmitEditing={() => addTodo(input)}
+            onSubmitEditing={() => {
+              addTodo(input);
+              setInput("");
+            }}
             placeholder="Add a new task"
           />
           <Button
             title="Add"
             onPress={() => {
               addTodo(input);
+              setInput("");
             }}
           />
         </View>
@@ -40,11 +44,7 @@ export default function App() {
         data={taskListFromUseTask}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
-          <Row 
-          item={item} 
-          onPress={handlePress} 
-          onDelete={deleteTodo}
-          />
+          <Row item={item} onPress={handlePress} onDelete={deleteTodo} />
         )}
       />
       <StatusBar style="auto" />
