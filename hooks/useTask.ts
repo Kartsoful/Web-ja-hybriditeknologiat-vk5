@@ -35,7 +35,7 @@ export function useTask(): UseTaskResult {
   }, []);
 
   const addTodo = async (text: string) => {
-    if (!text.trim() || !taskState.tasks) return;
+    if (!text.trim() || !taskState.tasks || !isLoaded) return;
 
     const newTask: Task = {
       id:
@@ -55,6 +55,7 @@ export function useTask(): UseTaskResult {
   //   console.log("Taskstate.tasks in useTask hook:", taskState.tasks);
 
   const handlePress = async (item: Task) => {
+    if (!isLoaded) return;
     const status = item.completed === 0 ? 1 : 0;
     const updatedTaskList = taskState.tasks.map((task) => {
       if (task.id === item.id) {
@@ -68,6 +69,7 @@ export function useTask(): UseTaskResult {
   };
 
   const deleteTodo = async (item: Task) => {
+    if (!isLoaded) return;
     const updatedTaskList = taskState.tasks.filter(
       (task) => task.id !== item.id,
     );
